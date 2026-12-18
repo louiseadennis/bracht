@@ -213,6 +213,11 @@ class ResponsibilityAgent:
     # this needs to be overriden by agents - its an internal process
     def update_dgc(self, percepts):
         return
+
+    # Can be overridden by agents that may reject responsibilities
+    # assigned to them.  By default an agent keeps what it is assigned.
+    def do_not_want_to_accept(self, r_name):
+        return False
                             
     def addResponsibility(self, r):
         self.responsibilities.append(r)

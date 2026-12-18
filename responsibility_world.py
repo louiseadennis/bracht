@@ -60,11 +60,13 @@ class responsibility_world:
             self.messages.append(task.message)
             
     def get_percepts(self, agent):
+        # Shared perceptions plus any specific to this agent.
+        # Build a new list so that self.perceptions is not modified.
+        perceptions = list(self.perceptions)
         agent_perceptions = self.agent_perceptions.get(agent.name)
-        perceptions = self.agent_perceptions
         if (agent_perceptions):
             perceptions += agent_perceptions
-        return self.perceptions
+        return perceptions
         
     def get_messages(self, agent):
         return self.messages
