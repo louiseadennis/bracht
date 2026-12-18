@@ -404,7 +404,7 @@ class Responsibility:
         if (output_level > 0):
             print(indent + self.name)
             for r in self.sub_responsiblities:
-                r.print_concise(indent + " ")
+                r.print_concise(indent + " ", output_level)
         
     def __eq__(self, other):
         return self.name == other.name
@@ -456,17 +456,20 @@ class BeliefBase:
     def add(self, belief):
         if (belief.name == "accept"):
             if (belief.responsibility in self.accepted.keys()):
-                self.accepted[belief.responsibility].append(belief.agent)
+                if belief.agent not in self.accepted[belief.responsibility]:
+                    self.accepted[belief.responsibility].append(belief.agent)
             else:
                 self.accepted[belief.responsibility] = [belief.agent]
         elif (belief.name == "not_accept"):
-            if (belief.responsibility in self.not_accepted.keys()) and belief.agent not in self.not_accepted[belief.responsibility]:
-                self.not_accepted[belief.responsibility].append(belief.agent)
+            if (belief.responsibility in self.not_accepted.keys()):
+                if belief.agent not in self.not_accepted[belief.responsibility]:
+                    self.not_accepted[belief.responsibility].append(belief.agent)
             else:
                 self.not_accepted[belief.responsibility] = [belief.agent]
         elif (belief.name == "delegate"):
             if (belief.responsibility in self.delegation.keys()):
-                self.delegation[belief.responsibility].append([belief.boss, belief.minion])
+                if [belief.boss, belief.minion] not in self.delegation[belief.responsibility]:
+                    self.delegation[belief.responsibility].append([belief.boss, belief.minion])
             else:
                 self.delegation[belief.responsibility] = [[belief.boss, belief.minion]]
         else:
