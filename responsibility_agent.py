@@ -83,7 +83,8 @@ class ResponsibilityAgent:
                             self.print_level(a + " gets " + r.name + " by default", 4)
                             r.assigned.append(a)
                     # r is in A_1 above
-                for a in r.assigned:
+                # Iterate over a copy since we remove from r.assigned
+                for a in list(r.assigned):
                     if (a in self.agents and self.dgc.get(r.name) and not a in self.dgc.get(r.name)):
                         self.print_level(a + " can't manage it", 4)
                         r.assigned.remove(a)
@@ -170,13 +171,11 @@ class ResponsibilityAgent:
                 if (not self.beliefs.believes(belief)):
                     self.beliefs.add(belief)
                     
-            for belief in self.beliefs.beliefs:
-                found = False
-                for b in percepts:
-                    if (b.name == belief.name):
-                        found = True
-                if (not found):
-                    self.beliefs.beliefs.remove(belief)
+            # Drop beliefs that are no longer perceived.  Build a new list
+            # rather than removing while iterating, which skips items.
+            percept_names = [b.name for b in percepts]
+            self.beliefs.beliefs = [belief for belief in self.beliefs.beliefs
+                                    if belief.name in percept_names]
             
             for message in messages:
                 if (message.name == "accept"):
@@ -223,9 +222,7 @@ class ResponsibilityAgent:
         self.responsibilities.append(r)
         
     def removeResponsibility(self, name):
-        for r in self.responsibilities:
-            if r.name == name:
-                self.responsibilities.remove(r)
+        self.responsibilities = [r for r in self.responsibilities if r.name != name]
         
     def getHighLevelResponsibilities(self):
         responsibilities = []

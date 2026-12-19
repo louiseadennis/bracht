@@ -75,9 +75,9 @@ class responsibility_world:
         return
         
     def remove_perception(self, string):
-        for p in self.perceptions:
-            if (p.name == string):
-                self.perceptions.remove(p)
+        # Build a new list rather than removing while iterating, which skips
+        # items (e.g. leaves behind one of two duplicate percepts).
+        self.perceptions = [p for p in self.perceptions if p.name != string]
                 
     def agent_names(self):
         agent_names = []
