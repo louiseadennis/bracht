@@ -36,6 +36,6 @@ class care_home_world(responsibility_world):
             self.remove_perception("spill")
             print(agent.name + " did CLEANED")
                     
-world = care_home_world()
-world.run()
-    
+if __name__ == "__main__":
+    world = care_home_world()
+    world.run()

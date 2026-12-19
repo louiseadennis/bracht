@@ -104,6 +104,6 @@ class care_home_world(responsibility_world):
     def remove_percept(self, string):
         self.remove_perception(string)
                     
-world = care_home_world()
-world.run()
-    
+if __name__ == "__main__":
+    world = care_home_world()
+    world.run()

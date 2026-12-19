@@ -1,0 +1,177 @@
+stage 1 - What are the Agents and Responsibilities?
+
+dingstuff agent processing... 
+dingstuff agent
+   Responsibilities in System:
+      dingstuff
+stage 2 - Assign Responsibilities
+
+dingstuff agent processing... 
+dingstuff agent considering assigning dingstuff
+dingstuff not assigned
+dingstuff agent considering dingstuff
+dingstuff agent: checking for sub responsibilities
+dingstuff agent
+   Beliefs:
+   Assignments:
+      dingstuff :: ['dingstuff agent']
+   DGC:
+      dingstuff :: ['dingstuff agent']
+   Tasks:
+      broadcast(accept(dingstuff agent, dingstuff))
+stage 3 - Generate Tasks
+
+dingstuff agent processing... 
+dingstuff agent
+   Tasks:
+      broadcast(accept(dingstuff agent, dingstuff))
+      make_ding
+      broadcast(state)
+stage 4 - Do Tasks
+
+dingstuff agent processing... 
+dingstuff agent did DING
+stage 5 - Get Input
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Responsibilities in System:
+      dingstuff
+stage 1 - What are the Agents and Responsibilities?
+
+dingstuff agent processing... 
+dingstuff agent
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Assignments:
+   DGC:
+      dingstuff :: ['dingstuff agent']
+   Tasks:
+stage 3 - Generate Tasks
+
+dingstuff agent processing... 
+dingstuff agent
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+dingstuff agent processing... 
+stage 5 - Get Input
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+dingstuff agent processing... 
+dingstuff agent
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Assignments:
+   DGC:
+      dingstuff :: ['dingstuff agent']
+   Tasks:
+stage 3 - Generate Tasks
+
+dingstuff agent processing... 
+dingstuff agent
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+dingstuff agent processing... 
+stage 5 - Get Input
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+dingstuff agent processing... 
+dingstuff agent
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Assignments:
+   DGC:
+      dingstuff :: ['dingstuff agent']
+   Tasks:
+stage 3 - Generate Tasks
+
+dingstuff agent processing... 
+dingstuff agent
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+dingstuff agent processing... 
+stage 5 - Get Input
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+dingstuff agent processing... 
+dingstuff agent
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Assignments:
+   DGC:
+      dingstuff :: ['dingstuff agent']
+   Tasks:
+stage 3 - Generate Tasks
+
+dingstuff agent processing... 
+dingstuff agent
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+dingstuff agent processing... 
+stage 5 - Get Input
+
+dingstuff agent processing... 
+dingstuff agent
+   Beliefs:
+      [stuff]
+      dingstuff accepted by:['dingstuff agent']
+   Responsibilities in System:
+Completed 5 iterations.
+
+[exit code 0]

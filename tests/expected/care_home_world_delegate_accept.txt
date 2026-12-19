@@ -1,0 +1,1473 @@
+[]
+[]
+      health_and_safety
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+clean_spill not assigned
+cleaner1 considering clean_spill
+cleaner1 won't accept clean_spill
+cleaner1
+   Beliefs:
+   Assignments:
+      clean_spill :: []
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+clean_spill not assigned
+cleaner2 considering clean_spill
+cleaner2 won't accept clean_spill
+cleaner2
+   Beliefs:
+   Assignments:
+      clean_spill :: []
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator gets health_and_safety by default
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+clean_spill not assigned
+coordinator
+   Beliefs:
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+   Responsibilities in System:
+      clean_spill
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+   Responsibilities in System:
+      clean_spill
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+      clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+returning clean spill
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+returning clean spill
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+returning clean spill
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+clean_spill not assigned
+cleaner1 considering clean_spill
+cleaner1 won't accept clean_spill
+cleaner1
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+clean_spill not assigned
+cleaner2 considering clean_spill
+cleaner2 won't accept clean_spill
+cleaner2
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+clean_spill not assigned
+coordinator
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+clean_spill not assigned
+cleaner1 considering clean_spill
+cleaner1 won't accept clean_spill
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+clean_spill not assigned
+cleaner2 considering clean_spill
+cleaner2 won't accept clean_spill
+cleaner2
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+clean_spill not assigned
+coordinator
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(delegate(coordinator delegated clean_spill to cleaner1))
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1 has been delegated clean_spill
+cleaner1: checking for sub responsibilities
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+coordinator
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      move_stairs
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+cleaner1 moved towards stairs
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+coordinator
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      move_stairs
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+cleaner1 moved towards stairs
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, spill_stairs, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, spill_stairs, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, spill_stairs, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, spill_stairs, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, spill_stairs, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, spill_stairs, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      clean
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+cleaner1 did CLEANED
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+cleaner2
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner1 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+cleaner2 processing... 
+cleaner2 considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+cleaner2 considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+
+coordinator processing... 
+coordinator considering assigning health_and_safety
+coordinator: checking for sub responsibilities
+coordinator considering assigning clean_spill
+coordinator can't manage it
+[['coordinator', 'cleaner1']]
+cleaner1 in delegates for clean_spill
+cleaner1: checking for sub responsibilities
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Assignments:
+      health_and_safety :: ['coordinator']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner2 processing... 
+cleaner2
+   Tasks:
+      broadcast(state)
+
+coordinator processing... 
+coordinator
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner2 processing... 
+
+coordinator processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner1
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+cleaner2 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+      health_and_safety :: ['coordinator']
+      ensure_no_spills :: ['coordinator']
+      generate_report :: ['coordinator']
+cleaner2
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+
+coordinator processing... 
+coordinator
+   Beliefs:
+      [at_hall_cleaner_2, at_stairs_cleaner_1, not_spill]
+      delegated responsibilities:{'clean_spill': [['coordinator', 'cleaner1']]}
+   Responsibilities in System:
+      health_and_safety
+       clean_spill
+Completed 10 iterations.
+
+[exit code 0]

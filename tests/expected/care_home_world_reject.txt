@@ -1,0 +1,1397 @@
+[<care_home_responsibilities.CleanSpill object at 0x...>]
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+      clean_spill
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+      clean_spill
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner1 gets clean_spill by default
+cleaner1 rejects clean_spill
+clean_spill rejected
+cleaner1
+   Beliefs:
+   Assignments:
+      clean_spill :: []
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+      broadcast(not_accept(cleaner1, clean_spill))
+
+cleaner_spare processing... 
+cleaner_spare considering assigning clean_spill
+cleaner1 gets clean_spill by default
+cleaner1: checking for sub responsibilities
+cleaner_spare
+   Beliefs:
+   Assignments:
+      clean_spill :: ['cleaner1']
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(not_accept(cleaner1, clean_spill))
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+      clean_spill
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+      clean_spill
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+returning clean spill
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+returning clean spill
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+stage 1 - What are the Agents and Responsibilities?
+
+cleaner1 processing... 
+cleaner1
+   Responsibilities in System:
+
+cleaner_spare processing... 
+cleaner_spare
+   Responsibilities in System:
+stage 2 - Assign Responsibilities
+
+cleaner1 processing... 
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+
+cleaner_spare processing... 
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Assignments:
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+   Tasks:
+stage 3 - Generate Tasks
+
+cleaner1 processing... 
+cleaner1
+   Tasks:
+      broadcast(state)
+
+cleaner_spare processing... 
+cleaner_spare
+   Tasks:
+      broadcast(state)
+stage 4 - Do Tasks
+
+cleaner1 processing... 
+
+cleaner_spare processing... 
+stage 5 - Get Input
+
+cleaner1 processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner1
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+
+cleaner_spare processing... 
+   DGC:
+      clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
+      notify :: ['cleaner1', 'cleaner2']
+cleaner_spare
+   Beliefs:
+      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      rejected responsibilities:['cleaner1']
+   Responsibilities in System:
+Completed 20 iterations.
+
+[exit code 0]

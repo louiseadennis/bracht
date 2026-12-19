@@ -21,5 +21,6 @@ class dingstuff_world(responsibility_world):
         if (task.name == "broadcast"):
             self.messages.append(task.message)
             
-world = dingstuff_world()
-world.run()
+if __name__ == "__main__":
+    world = dingstuff_world()
+    world.run()
