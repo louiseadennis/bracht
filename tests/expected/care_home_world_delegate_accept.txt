@@ -92,6 +92,9 @@ coordinator processing...
 stage 5 - Get Input
 
 cleaner1 processing... 
+cleaner1 thinks coordinator can do health_and_safety
+cleaner1 thinks coordinator can do ensure_no_spills
+cleaner1 thinks coordinator can do generate_report
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -107,6 +110,9 @@ cleaner1
        clean_spill
 
 cleaner2 processing... 
+cleaner2 thinks coordinator can do health_and_safety
+cleaner2 thinks coordinator can do ensure_no_spills
+cleaner2 thinks coordinator can do generate_report
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']

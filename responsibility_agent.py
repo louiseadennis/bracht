@@ -79,7 +79,9 @@ class ResponsibilityAgent:
                 self.print_level(self.name + " considering assigning " + r.name)
                 if (not r.assigned):
                     for a in r.default_agents(self.beliefs):
-                        if (a in self.dgc.get(r.name) and a in self.agents):
+                        # Only a default if we believe the agent has dgc for it;
+                        # no dgc entry means no default agents.
+                        if (a in self.dgc.get(r.name, []) and a in self.agents):
                             self.print_level(a + " gets " + r.name + " by default", 4)
                             r.assigned.append(a)
                     # r is in A_1 above
@@ -197,17 +199,20 @@ class ResponsibilityAgent:
                     for r in message.rs:
                         if not r in self.responsibilities:
                             self.responsibilities.append(r)
-                    for c in message.cap:
-                        try:
-                            if (message.agent in message.cap.get(c) and not message.agent in self.dgc.get(c)):
-                                self.dgc[c].append(message.agent)
+                    # The sender's dgc tells us what it believes it can do.
+                    for c, capable in message.cap.items():
+                        if message.agent in capable:
+                            known = self.dgc.setdefault(c, [])
+                            if message.agent not in known:
+                                known.append(message.agent)
                                 self.print_level(self.name + " thinks " + message.agent + " can do " + c, 4)
-                        except:
-                            if (message.agent in message.cap.get(c)):
-                                self.dgc[c] = [message.agent]
-                    for c in self.dgc.keys():
-                        if (message.agent in self.dgc.get(c) and not message.agent in message.cap.get(c)):
-                            self.dgc.get(c).remove(message.agent)
+                    # If the sender has an entry for c that leaves itself out,
+                    # it can't do c.  If it has no entry for c at all, it has
+                    # told us nothing about c, so we leave our belief alone.
+                    for c, capable in self.dgc.items():
+                        if (message.agent in capable and c in message.cap
+                                and message.agent not in message.cap[c]):
+                            capable.remove(message.agent)
                             self.print_level(self.name + " thinks " + message.agent + " can't do " + c, 4)
                         
                                 
