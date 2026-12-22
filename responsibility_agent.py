@@ -75,12 +75,21 @@ class ResponsibilityAgent:
         # U = {r | A_2(r) = \emptyset}
         # U is the set of currently unassigned responsibilities after considering what all other agents have told us and the norms.
         # The agent must now consider whether it can accept responsibility for any of these unassigned responsibilities.
-        # Let Accepted = {r | r \in U \land (self, r) \in C }
+        # Let Accepted = {r | r \in U \land (self, r) \in C \land want_to_accept(r)}
         # A_3 = A_2 \cup \{(self, r) | r \in Accepted\}
+        # want_to_accept is the agent's own choice about whether to take on a
+        # responsibility it could do; the want_to_accept hook below implements it.
+        #
+        # The agent may also decline responsibilities assigned to it, whether by
+        # default, delegation or its own acceptance:
+        # Let NotAccepted = {r | (self, r) \in A_3 \land do_not_want_to_accept(r)}
+        # A_4 = A_3 / \{(self, r) | r \in NotAccepted\}
+        # The do_not_want_to_accept hook below implements this; the agent
+        # broadcasts not_accept(self, r) for each r in NotAccepted.
 
         # Lastly the agent assigns to itself the tasks to broadcast which responsibilities it has accepted (or not accepted?)
         # BT = \{broadcast(accept(self, r)) | r \in R \land self \in A_4(r) \}
-        # After Step 2 the responsibility model <B, R, A, C, H, T> becomes <B, R, A_3, C, H, T \cup BT>
+        # After Step 2 the responsibility model <B, R, A, C, H, T> becomes <B, R, A_4, C, H, T \cup BT>
 
             for r in self.getAllResponsibilities():
                 self.print_level(self.name + " considering assigning " + r.name)
@@ -117,11 +126,12 @@ class ResponsibilityAgent:
                     if (self.dgc.get(r.name) and self.name in self.dgc.get(r.name)):
                         self.print_level(f'{self.name} considering {r.name}', 3)
                         if self.want_to_accept(r.name):
+                            # r is in Accepted, so (self, r) is in A_3 above
                             r.assigned.append(self.name)
-                            # r is in A_3 above
                             self.tasks.append(Broadcast(Accept(self.name, r.name)))
                  
                 #print(r.assigned)
+                # r is in NotAccepted above; removing self gives A_4
                 if self.name in r.assigned and self.do_not_want_to_accept(r.name):
                         self.print_level(f'{r.name} rejected', 3)
                         r.assigned.remove(self.name)

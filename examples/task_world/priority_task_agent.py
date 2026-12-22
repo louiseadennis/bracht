@@ -1,6 +1,7 @@
 from responsibility_agent import FakeLogicObject
 from task_world_responsibilities import Task, SpecificTask
 from base_task_agent import TaskAgent
+from acceptance_policies import PriorityPolicy
 
 # An agent that prioritises tasks of its own colour.
 #
@@ -12,10 +13,12 @@ from base_task_agent import TaskAgent
 # It only accepts responsibility for tasks it will actually work on: it
 # always accepts tasks of its own colour, but accepts a task of another
 # colour only when it has no own-colour task available and is not already
-# committed to another task.
+# committed to another task.  That acceptance rule is PriorityPolicy (see
+# acceptance_policies.py); choosing which accepted task to work on is below.
 class PriorityTaskAgent(TaskAgent):
-    def __init__(self, env, name, colour):
-        super().__init__(env, name, colour)
+    def __init__(self, env, name, colour, policy=None):
+        super().__init__(env, name, colour,
+                         policy if policy is not None else PriorityPolicy())
 
     def generate_tasks(self, r):
         tasks = []
@@ -40,36 +43,3 @@ class PriorityTaskAgent(TaskAgent):
         if mine:
             return mine[0]
         return None
-
-    def want_to_accept(self, r_name):
-        task = self.find_specific_task(r_name)
-        if task is None:
-            # Not an individual task (e.g. the colour_tasks responsibility).
-            return True
-        if task.getColour() == self.own_colour:
-            return True
-        # Another colour: only if there is nothing of our own colour to do
-        # and we are not already committed to some other task.
-        return not self.own_colour_task_available() and not self.committed()
-
-    # Keep what has been accepted: the agent finishes what it starts.
-    def do_not_want_to_accept(self, r_name):
-        return False
-
-    # Is there a task of our own colour that we could work on: not done, and
-    # either unassigned or assigned to us?
-    def own_colour_task_available(self):
-        for r in self.specific_tasks():
-            if (r.getColour() == self.own_colour and not self.is_done(r.name)
-                    and (not r.assigned or self.name in r.assigned)):
-                return True
-        return False
-
-    # Are we currently working on, or assigned to, a task that is not done?
-    def committed(self):
-        if self.current_colour_tasks and not self.is_done(self.current_colour_tasks[0]):
-            return True
-        for r in self.specific_tasks():
-            if self.name in r.assigned and not self.is_done(r.name):
-                return True
-        return False

@@ -1,9 +1,14 @@
 from responsibility_agent import ResponsibilityAgent, FakeLogicObject
 from task_world_responsibilities import Task, SpecificTask
+from acceptance_policies import AcceptAnyPolicy, TaskInfo, TaskView
 
 class TaskAgent(ResponsibilityAgent):
-    def __init__(self, env, name, colour):
+    # Which tasks the agent accepts and gives up is decided by its acceptance
+    # policy (see acceptance_policies.py).  By default it accepts every task
+    # it can do.
+    def __init__(self, env, name, colour, policy=None):
         super().__init__(name, env)
+        self.policy = policy if policy is not None else AcceptAnyPolicy()
         # self.colours lists every colour the agent can do (see add_colour);
         # own_colour is the one it was created with.
         self.colours = [colour]
@@ -31,11 +36,39 @@ class TaskAgent(ResponsibilityAgent):
             self.print_level(b)
         return new_r
             
+    # The want_to_accept and do_not_want_to_accept hooks (see stage 1 of
+    # ResponsibilityAgent.process_stage) are decided by the acceptance policy
+    # for individual tasks.  Other responsibilities (e.g. colour_tasks) are
+    # always accepted and never given up.
     def want_to_accept(self, r_name):
-        return True
-        
+        view = self.task_view()
+        task = view.find(r_name)
+        if task is None:
+            return True
+        return self.policy.want_to_accept(view, task)
+
     def do_not_want_to_accept(self, r_name):
-        return False
+        view = self.task_view()
+        task = view.find(r_name)
+        if task is None:
+            return False
+        return self.policy.do_not_want_to_accept(view, task)
+
+    # A plain description of what this agent knows, for its policy.
+    def task_view(self):
+        current = self.current_colour_tasks[0] if self.current_colour_tasks else None
+        if current is not None and self.is_done(current):
+            current = None
+        return TaskView(
+            agent=self.name,
+            own_colour=self.own_colour,
+            colours=tuple(self.colours),
+            iteration=self.world.iterations,
+            current_task=current,
+            tasks=[TaskInfo(r.name, r.getColour(), tuple(r.assigned), self.is_done(r.name))
+                   for r in self.specific_tasks()],
+            log=lambda s: self.print_level(s, 3),
+        )
         
     def update_dgc(self, percepts):
         for p in percepts:
