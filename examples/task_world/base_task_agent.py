@@ -1,14 +1,19 @@
 from responsibility_agent import ResponsibilityAgent, FakeLogicObject
 from task_world_responsibilities import Task, SpecificTask
-from acceptance_policies import AcceptAnyPolicy, TaskInfo, TaskView
+from task_view import TaskInfo, TaskView
+from acceptance_policies import AcceptAnyPolicy
+from task_choice_policies import FirstTaskPolicy
 
 class TaskAgent(ResponsibilityAgent):
-    # Which tasks the agent accepts and gives up is decided by its acceptance
-    # policy (see acceptance_policies.py).  By default it accepts every task
-    # it can do.
-    def __init__(self, env, name, colour, policy=None):
+    # Two policies make this agent's decisions, each from a TaskView:
+    # * its acceptance policy (acceptance_policies.py) decides which tasks it
+    #   accepts and gives up - by default every task it can do;
+    # * its task choice policy (task_choice_policies.py) decides which of its
+    #   tasks it works on next - by default the first one.
+    def __init__(self, env, name, colour, acceptance_policy=None, choice_policy=None):
         super().__init__(name, env)
-        self.policy = policy if policy is not None else AcceptAnyPolicy()
+        self.acceptance_policy = acceptance_policy if acceptance_policy is not None else AcceptAnyPolicy()
+        self.choice_policy = choice_policy if choice_policy is not None else FirstTaskPolicy()
         # self.colours lists every colour the agent can do (see add_colour);
         # own_colour is the one it was created with.
         self.colours = [colour]
@@ -17,18 +22,22 @@ class TaskAgent(ResponsibilityAgent):
         self.dgc[colour + "_tasks"] = [name]
         self.current_colour_tasks = []
         
-    def generate_tasks(self, r):
-        tasks = []
-        if self.current_colour_tasks and self.beliefs.believes(FakeLogicObject("done_" + self.current_colour_tasks[0])):
-            self.current_colour_tasks = []
-        # don't think need to check colour - this will only generate tasks for responsibilities accepted
-        #if isinstance(r, SpecificTask) and self.my_colour(r.getColour()) and not self.current_colour_tasks:
-        #    self.current_colour_tasks = [r.name]
-        if isinstance(r, SpecificTask) and not self.current_colour_tasks:
-            self.current_colour_tasks = [r.name]
-        if self.current_colour_tasks and self.current_colour_tasks[0] == r.name:
-            tasks.append(FakeLogicObject(self.current_colour_tasks[0]))
-        return tasks
+    # T_1 = generate_tasks(B, R, A, C, H, T): work on one task.  The agent
+    # finishes what it starts; when it has no unfinished task, its task choice
+    # policy picks the next one.  current_colour_tasks records the task being
+    # worked on between cycles.
+    def generate_tasks(self):
+        view = self.task_view()
+        if view.current_task is None:
+            chosen = self.choice_policy.choose_task(view)
+            self.current_colour_tasks = [chosen] if chosen else []
+        if not self.current_colour_tasks:
+            return []
+        current = self.current_colour_tasks[0]
+        # Only work on it while it is one of our responsibilities.
+        if any(r.name == current for r in self.responsibilities_to_act_on()):
+            return [FakeLogicObject(current)]
+        return []
 
     def getHighLevelResponsibilities(self):
         new_r = super().getHighLevelResponsibilities()
@@ -45,14 +54,14 @@ class TaskAgent(ResponsibilityAgent):
         task = view.find(r_name)
         if task is None:
             return True
-        return self.policy.want_to_accept(view, task)
+        return self.acceptance_policy.want_to_accept(view, task)
 
     def do_not_want_to_accept(self, r_name):
         view = self.task_view()
         task = view.find(r_name)
         if task is None:
             return False
-        return self.policy.do_not_want_to_accept(view, task)
+        return self.acceptance_policy.do_not_want_to_accept(view, task)
 
     # A plain description of what this agent knows, for its policy.
     def task_view(self):

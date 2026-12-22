@@ -6,11 +6,14 @@ class DingStuffAgent(ResponsibilityAgent):
         self.addResponsibility(DingStuffResponsibility())
         self.dgc["dingstuff"] = ["dingstuff agent"]
         
-    def generate_tasks(self, r):
+    # T_1: make a ding for each dingstuff responsibility, unless there is
+    # already stuff.
+    def generate_tasks(self):
         tasks = []
-        if (r.name == "dingstuff"):
-            if not self.beliefs.believes(FakeLogicObject("stuff")):
-                self.tasks.append(FakeLogicObject("make_ding"))
+        for r in self.responsibilities_to_act_on():
+            if (r.name == "dingstuff"):
+                if not self.beliefs.believes(FakeLogicObject("stuff")):
+                    tasks.append(FakeLogicObject("make_ding"))
         return tasks
         
     def want_to_accept(self, r):

@@ -105,3 +105,28 @@ fix, but things worth knowing when comparing strategies.
 
   So the limit only pays off with a lag in the any world, but helps without
   one in the priority world.
+
+* The priority agent's task choice never matters.
+
+  PriorityTaskAgent accepts with PriorityPolicy and chooses with
+  OwnColourFirstPolicy.  But PriorityPolicy only lets an agent take a task
+  of another colour when it has no own-colour work and is not committed to
+  anything, so it never holds both an own-colour and an other-colour
+  unfinished task when it chooses.  In 1,580 choices across the four
+  priority worlds (priority, _limit, _lag, _lag_no_limit) and seeds 0-3, it
+  happened 0 times.  Replacing OwnColourFirstPolicy with "first task" leaves
+  every snapshot unchanged.  "Own colour first" is enforced entirely at
+  acceptance.
+
+  For the LLM experiments: if an LLM makes the choice under a priority
+  acceptance policy, its choice is redundant in the same way, and agreement
+  with the hand-coded choice is only informative where acceptance leaves a
+  real choice.
+
+  This may not be the right set-up, though.  Rather than have the LLM
+  directly carry out a given policy, we may want it to come up with its own
+  policy from a looser prompt (e.g. "prefer your own colour, but help when
+  others are overloaded").  Its acceptance and choice behaviour then need
+  not split the way the hand-coded strategies do, and the interesting
+  question becomes what policy it effectively follows, not whether it
+  matches ours.

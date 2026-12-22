@@ -15,11 +15,15 @@ class HealthAndSafetyAgent(ResponsibilityAgent):
         for r in self.responsibilities:
             print("      " + r.name)
 
-    def generate_tasks(self, r):
+    # T_1: delegate cleaning the stairs spill to cleaner1 (once).  The
+    # coordinator holds health_and_safety, so clean_spill is one of the
+    # responsibilities it acts on even though it cannot clean itself.
+    def generate_tasks(self):
         tasks = []
-        if (r.name == "clean_spill" and self.i_believe("spill_stairs") and not self.delegated_1):
-            self.tasks.append(Broadcast(Delegate("coordinator", "clean_spill", "cleaner1")))
-            self.delegated_1 = True
+        for r in self.responsibilities_to_act_on():
+            if (r.name == "clean_spill" and self.i_believe("spill_stairs") and not self.delegated_1):
+                tasks.append(Broadcast(Delegate("coordinator", "clean_spill", "cleaner1")))
+                self.delegated_1 = True
         return tasks
         
     def i_believe(self, string):

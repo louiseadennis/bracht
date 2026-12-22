@@ -144,21 +144,20 @@ class ResponsibilityAgent:
                         if not a in rsub.assigned:
                             rsub.assigned.append(a)
         elif (stage == 2):
-            #print(self.getAllResponsibilities())
-            # Generate tasks for every responsibility assigned to this agent,
-            # and for every sub-responsibility of those (even if this agent is
-            # not assigned the sub-responsibility itself - e.g. so that it can
-            # delegate it).  Each responsibility is considered only once:
-            # getAllResponsibilities already includes sub-responsibilities, so
-            # without this check they were processed twice.
-            to_consider = []
-            for r in self.getAllResponsibilities():
-                if self.name in r.assigned:
-                    for candidate in [r] + r.getSubResponsibilities():
-                        if not any(candidate is c for c in to_consider):
-                            to_consider.append(candidate)
-            for r in to_consider:
-                self.tasks = self.tasks + self.generate_tasks(r)
+        # At the start of step three the agent state is <B, R, A, C, H, T>, where T
+        # holds the broadcasts generated in step two.
+        # We assume the agent has some internal mechanism generate_tasks, so let
+        # T_1 = generate_tasks(B, R, A, C, H, T)
+        # These include delegation messages of the form delegate(r, a, d), meaning
+        # a (this agent) delegates responsibility r to agent d.
+        # Invalid delegations are then removed (if generate_tasks is correctly
+        # implemented they should always be valid), and a final task is added to
+        # broadcast the agent's state.
+
+            # generate_tasks reads B, R, A, C, H and T from the agent itself
+            # (self.beliefs, self.responsibilities and their assignments,
+            # self.dgc, self.hierarchy and self.tasks) and returns T_1.
+            self.tasks = self.tasks + self.generate_tasks()
 
             # Check delegations are ones this agent is entitled to make, and
             # drop any that are not so they are never broadcast.
@@ -236,6 +235,25 @@ class ResponsibilityAgent:
                             
             self.update_dgc(percepts)
             
+    # The agent's internal mechanism for generating tasks (step three):
+    # T_1 = generate_tasks(B, R, A, C, H, T).  Agents override this; it reads
+    # the agent's state and returns a list of new tasks.  It should not add
+    # to self.tasks itself.  By default an agent generates no tasks.
+    def generate_tasks(self):
+        return []
+
+    # A convenience for generate_tasks: the responsibilities this agent is
+    # assigned, and every sub-responsibility of those (even ones this agent
+    # is not assigned itself - e.g. so that it can delegate them), each once.
+    def responsibilities_to_act_on(self):
+        to_act_on = []
+        for r in self.getAllResponsibilities():
+            if self.name in r.assigned:
+                for candidate in [r] + r.getSubResponsibilities():
+                    if not any(candidate is c for c in to_act_on):
+                        to_act_on.append(candidate)
+        return to_act_on
+
     # this needs to be overriden by agents - its an internal process
     def update_dgc(self, percepts):
         return

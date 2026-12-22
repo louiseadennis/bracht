@@ -9,9 +9,10 @@ class RobotAgent(ResponsibilityAgent):
         self.dgc["clear_rubble"] = []
         self.dgc["rescue"] = []
         
-    def generate_tasks(self, r):
-        tasks = []
- 
+    # Not written yet: generates no tasks.
+    def generate_tasks(self):
+        return []
+
     def i_believe(self, string):
          if (self.beliefs.believes(FakeLogicObject(string))):
             return True
