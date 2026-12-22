@@ -1,0 +1,3 @@
+task_world_base - baseline experiments, agents only do their own task.
+tast_world_any - agents work on any task without prioritisation.
+
