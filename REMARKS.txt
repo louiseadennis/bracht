@@ -47,8 +47,10 @@ fix, but things worth knowing when comparing strategies.
   their own colour as soon as it appears, even when busy.  So the only way
   another agent gets such a task is by accepting it in the same stage as the
   owner, before hearing that the owner has claimed it.  Adding only a
-  one-cycle lag on accepting other colours removes all helping: both worlds
-  then complete exactly as many tasks as task_world_base (43 with seed 0).
+  one-cycle lag on accepting other colours removes all helping: the worlds
+  task_world_any_lag_no_limit and task_world_priority_lag_no_limit behave
+  exactly like task_world_base on seeds 0-3 (43 / 45 / 48 / 44 tasks
+  completed, no helping, no shared work).
 
 * task_world_any_lag and task_world_priority_lag.
 
@@ -72,3 +74,34 @@ fix, but things worth knowing when comparing strategies.
   helper: two idle helpers that saw a task at the same time both wait out
   the lag and then accept it in the same stage.  The lag stops helpers
   racing the owner, but not each other.
+
+* Limit x lag: comparing all four combinations.
+
+  "Limit" means agents hold at most three unfinished tasks of their own
+  colour and leave the rest unclaimed; "accept all" means they accept every
+  task of their own colour.  "Lag" means a one-cycle wait before accepting a
+  task of another colour.
+
+  Tasks completed, seeds 0 / 1 / 2 / 3:
+
+                              no lag              lag
+     any, accept all          46 / 49 / 47 / 48   43 / 45 / 48 / 44
+     any, limit 3             46 / 49 / 47 / 48   48 / 54 / 48 / 51
+     priority, accept all     50 / 52 / 51 / 51   43 / 45 / 48 / 44
+     priority, limit 3        50 / 55 / 51 / 53   49 / 54 / 51 / 52
+     (base                    43 / 45 / 48 / 44)
+
+  Worlds: task_world_any, _any_limit, _any_lag_no_limit, _any_lag, and the
+  same four for priority.
+
+  Without a lag, the limit makes no difference to the any world: it
+  completes exactly as many tasks as task_world_any on every seed, with
+  just as much mobbing (87-99 shared cases).  Everyone grabs each new task
+  at once anyway, so the limit rarely changes who works on what; it only
+  shifts a little more work onto helpers.  In the priority world the limit
+  helps even without a lag: task_world_priority_limit matches or beats
+  task_world_priority on every seed (by up to 3 tasks), with slightly less
+  shared work, and is the best or joint best strategy on seeds 1-3.
+
+  So the limit only pays off with a lag in the any world, but helps without
+  one in the priority world.

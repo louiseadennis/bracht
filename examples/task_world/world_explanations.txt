@@ -3,3 +3,7 @@ task_world_any - agents work on any task without prioritisation.
 task_world_priority - agents work on any task but prioritise their own colour: they only take on (and accept) a task of another colour when there is no task of their own colour to do, and they finish whatever task they start.
 task_world_any_lag - as task_world_any, but agents hold at most three unfinished tasks of their own colour (they leave further ones unclaimed when overloaded) and only accept a task of another colour once it has gone unclaimed for a cycle.
 task_world_priority_lag - as task_world_priority, with the same three-task limit on their own colour and one-cycle lag on accepting other colours.
+task_world_any_lag_no_limit - as task_world_any_lag, but agents accept every task of their own colour (no three-task limit).  Behaves exactly like task_world_base.
+task_world_priority_lag_no_limit - as task_world_priority_lag, but agents accept every task of their own colour (no three-task limit).  Behaves exactly like task_world_base.
+task_world_any_limit - as task_world_any, but agents hold at most three unfinished tasks of their own colour and leave further ones unclaimed.  No lag.
+task_world_priority_limit - as task_world_priority, but agents hold at most three unfinished tasks of their own colour and leave further ones unclaimed.  No lag.
