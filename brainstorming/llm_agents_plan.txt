@@ -1,5 +1,6 @@
 USING SMALL LOCAL LANGUAGE MODELS WITH THE RESPONSIBILITY FRAMEWORK
-(brainstorming, 22 December 2026)
+(brainstorming, 22 December 2026; updated later the same day after step 1
+was done - see WHERE TO START)
 
 Goal: see whether language models can work with the responsibility
 framework, using the same abstract green/red/blue task set-up, with small
@@ -14,22 +15,34 @@ tooling installed yet (no Ollama, llama.cpp, LM Studio or MLX).
 ---------------------------
 
 Keep the responsibility framework symbolic, and have the model make only
-the decisions the hand-coded strategies make today.  The framework already
-isolates these as hooks on the agent:
+the decisions the hand-coded strategies make.  After step 1 these are
+policies in examples/task_world, each deciding from a TaskView
+(task_view.py): a plain description of what the agent knows (its name,
+own colour, the colours it can do, the iteration, its current task, and
+each task's colour, who it is assigned to and whether it is done).
 
-  Hook                           Decision                       Strategies today
-  ----                           --------                       ----------------
-  want_to_accept(r_name)         accept an unclaimed task?      any: always
-                                                                priority: only if no own work
-                                                                limit/lag rules
-  do_not_want_to_accept(r_name)  drop something assigned to me? always no
-  generate_tasks(r) /            which task to work on?         first one found
-    choose_task()                                               own colour first
+  Theory / hook                  Decision                        Policy
+  -------------                  --------                        ------
+  want_to_accept(r)              accept an unclaimed task?       AcceptancePolicy
+  (Accepted)                                                       AcceptAny, Priority,
+                                                                   LimitAndLag(...)
+  do_not_want_to_accept(r)       give up a task assigned to me?  AcceptancePolicy
+  (NotAccepted)                                                    (always no today)
+  generate_tasks()  (T_1)        which task to work on next?     TaskChoicePolicy
+                                                                   FirstTask, OwnColourFirst
 
-An LLMTaskAgent overrides those hooks.  Everything else (assignment,
-messaging, DGC, the world, seeds, metrics) stays the same.  That gives a
-clean experiment: same worlds, same seeds, same measures (tasks done,
-helping, shared work), with only the decision-maker swapped.
+Any TaskAgent can be given policies with acceptance_policy= and
+choice_policy=.  An LLM agent is then an LLMAcceptancePolicy and/or an
+LLMTaskChoicePolicy that turn the TaskView into a prompt.  Everything
+else (assignment, messaging, DGC, the world, seeds, metrics) stays the
+same.  That gives a clean experiment: same worlds, same seeds, same
+measures (tasks done, helping, shared work), with only the decision-maker
+swapped.
+
+The two policies are separate because the hand-coded strategies split
+that way, but an LLM agent need not.  It could equally be one LLM call per
+cycle that decides both what to accept and what to work on (see section 2,
+looser prompts).
 
 Practical points:
 
@@ -45,18 +58,45 @@ Practical points:
   produce invalid output is a result in itself.
 
 
-2. HOW TO JUDGE WHETHER THE MODEL FOLLOWS A STRATEGY
-----------------------------------------------------
+2. TWO WAYS TO PROMPT, AND HOW TO JUDGE EACH
+--------------------------------------------
 
-The strategy prompts are system prompts in plain language describing
-"any", "priority", "limit 3" and "lag".
+(a) Strict prompts: the model carries out a given strategy.
 
-You can measure how faithfully the model follows one by running it in
-SHADOW MODE.  The hand-coded agent and the LLM see the same state each
-cycle, so you can record how often they agree, and on which kinds of
-situation they disagree.  That separates "the model doesn't follow the
-strategy" from "the strategy plays out differently", which outcome numbers
-alone can't do.
+  The strategy prompts are system prompts in plain language describing
+  "any", "priority", "limit 3" and "lag".
+
+  You can measure how faithfully the model follows one by running it in
+  SHADOW MODE.  The hand-coded policy and the LLM see the same TaskView
+  each cycle, so you can record how often they agree, and on which kinds
+  of situation they disagree.  That separates "the model doesn't follow
+  the strategy" from "the strategy plays out differently", which outcome
+  numbers alone can't do.
+
+  Caveat (see REMARKS.txt): under a priority acceptance policy the task
+  choice never matters - an agent never holds both own-colour and
+  other-colour unfinished tasks when it chooses.  So agreement on choice
+  is only informative where acceptance leaves a real choice.
+
+(b) Looser prompts: the model comes up with its own policy.
+
+  We may not want the model to carry out one of our policies directly,
+  but to work out its own from a looser prompt, e.g. "prefer your own
+  colour, but help when others are overloaded".  Then the question is not
+  whether it matches our policy, but what policy it effectively follows.
+  Ways to answer that:
+
+  - Outcome measures as for the hand-coded worlds (tasks done, unfinished
+    by colour, helping, shared work), so it can be placed in the same
+    tables.
+  - A behaviour profile from its decisions: when does it accept another
+    colour (by how busy it is, how many own-colour tasks are waiting, how
+    long the task has gone unclaimed), does it ever give up tasks, does it
+    finish what it starts?
+  - Which hand-coded policy it agrees with most often, still using shadow
+    mode, but against all of them at once rather than one target.
+  - Its stated reasons, if the reply schema asks for a short reason with
+    each decision.
 
 
 3. RUNNING MODELS LOCALLY
@@ -83,25 +123,30 @@ re-runs are free.
 WHERE TO START
 --------------
 
-Step 1 (doesn't need a model at all):
-  Pull the decisions out into a "policy" interface (accept(state),
-  choose(state), where state is a plain description of what the agent
-  knows) and re-express the existing strategies as policies.  The task
-  worlds should give exactly the same numbers as now.  At the same point,
-  add a task_world snapshot test (task_world isn't covered by the
-  regression tests yet) so the refactor is checked.  After that the LLM is
-  just one more policy, and the state description is already the thing
-  you turn into a prompt.
+Step 1 - DONE (22 December 2026):
+  - task_world behaviour-trace snapshot tests, for every
+    task_world_*.py, seeds 0 and 1 (tests/test_examples.py).
+  - Accept decisions moved into AcceptancePolicy, with the theory's
+    Accepted / NotAccepted sets in the stage 1 comments
+    (acceptance_policies.py).
+  - generate_tasks is one call per cycle, T_1 = generate_tasks(...), as in
+    the theory.  All agents converted.  Task choice is a TaskChoicePolicy
+    (task_choice_policies.py).
+  - TaskView in task_view.py, shared by both kinds of policy.
+  All existing worlds behave exactly as before.
 
 Step 2:
-  Install Ollama and pull one small model, then write the LLM policy with
-  a single strategy prompt and run it in shadow mode on a few seeds.
+  Install Ollama and pull one small model.  Write an LLM policy that turns
+  the TaskView into a prompt, with structured JSON replies.  Try one
+  strict prompt in shadow mode, and one looser prompt, on a few seeds.
 
 Step 3:
-  Add the other strategy prompts and more models, and compare.
+  Add the other strategy prompts, looser prompt variations and more
+  models, and compare.
 
 Also:
 - update_dgc in base_task_agent.py still calls .add() on a list (bug #4).
-  None of the current strategies trigger it, but an LLM agent that behaves
-  differently could, so fix it in step 1.
+  It wasn't fixed in step 1.  None of the current strategies trigger it,
+  but an LLM agent that behaves differently could, so fix it before
+  step 2.
 - Installing Ollama is the user's own step.
