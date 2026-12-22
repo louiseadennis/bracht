@@ -161,11 +161,7 @@ class ResponsibilityAgent:
                         for r in delegated:
                             if delegee not in r.assigned:
                                 r.assigned.append(delegee)
-            # Compare by identity: FakeLogicObject's __eq__ treats all
-            # broadcasts as equal, so "t not in invalid_tasks" would drop
-            # valid delegations too.
-            self.tasks = [t for t in self.tasks
-                          if not any(t is bad for bad in invalid_tasks)]
+            self.tasks = [t for t in self.tasks if t not in invalid_tasks]
 
             self.tasks.append(Broadcast(State(self.name, copy.deepcopy(self.responsibilities), copy.deepcopy(self.dgc))))
         elif (stage == 3):
@@ -412,9 +408,16 @@ class Responsibility:
             for r in self.sub_responsiblities:
                 r.print_concise(indent + " ", output_level)
         
+    # Responsibilities are identified by name.  Comparing with anything that
+    # is not a Responsibility (e.g. a string) is not equal rather than an
+    # AttributeError.
     def __eq__(self, other):
+        if not isinstance(other, Responsibility):
+            return NotImplemented
         return self.name == other.name
-                    
+
+    __hash__ = None
+
                     
         
 class Continuation:
@@ -541,9 +544,24 @@ class FakeLogicObject:
     def __repr__(self):
         return self.name
         
+    # The fields that make two objects of this kind the same.  Subclasses
+    # that carry more information (messages, for instance) extend this.
+    # time_stamp and deadline are deliberately left out: the same belief
+    # perceived at different times is still the same belief.
+    def eq_key(self):
+        return (self.name, self.positive)
+
     def __eq__(self, other):
-        if self.name == other:
-            return True
+        # Only objects of exactly the same kind can be equal, so a Not is
+        # never equal to the positive belief, and broadcasts of different
+        # messages are not equal just because they are all called "broadcast".
+        if type(self) is not type(other):
+            return NotImplemented
+        return self.eq_key() == other.eq_key()
+
+    # Python stops providing a hash once __eq__ is defined.  These objects
+    # are mutable, so they are deliberately left unhashable.
+    __hash__ = None
         
 class Not(FakeLogicObject):
     def __init__(self, string):
@@ -563,6 +581,9 @@ class Broadcast(FakeLogicObject):
     def __init__(self, m):
         super().__init__("broadcast")
         self.message = m
+
+    def eq_key(self):
+        return (self.name, self.message)
         
     def print(self, indent, output_level):
         if output_level > 0:
@@ -576,6 +597,9 @@ class Accept(FakeLogicObject):
         
     def toString(self):
         return ("accept(" + self.agent + ", " + self.responsibility + ")")
+
+    def eq_key(self):
+        return (self.name, self.agent, self.responsibility)
         
 class Not_Accept(FakeLogicObject):
     def __init__(self, ag, r):
@@ -585,6 +609,9 @@ class Not_Accept(FakeLogicObject):
 
     def toString(self):
         return ("not_accept(" + self.agent + ", " + self.responsibility + ")")
+
+    def eq_key(self):
+        return (self.name, self.agent, self.responsibility)
 
 class Delegate(FakeLogicObject):
     def __init__(self, ag1, r, ag2):
@@ -596,6 +623,9 @@ class Delegate(FakeLogicObject):
     def toString(self):
         return ("delegate(" + self.boss + " delegated " + self.responsibility + " to " + self.minion + ")")
 
+    def eq_key(self):
+        return (self.name, self.boss, self.responsibility, self.minion)
+
         
 class State(FakeLogicObject):
     def __init__(self, ag, res, dgc):
@@ -603,6 +633,9 @@ class State(FakeLogicObject):
         self.agent = ag
         self.rs = res
         self.cap = dgc
+
+    def eq_key(self):
+        return (self.name, self.agent, self.rs, self.cap)
         
     def toString(self):
         return self.name
