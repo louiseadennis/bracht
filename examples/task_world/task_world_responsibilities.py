@@ -38,12 +38,6 @@ class TaskContinuation(Continuation):
         return [r]
 
 
-class GreenTask(Task):
-    def __init__(self):
-        super().__init__("green")
-
-            
-        
 class SpecificTask(Responsibility):
     def __init__(self, task_name, colour):
         super().__init__(task_name)
