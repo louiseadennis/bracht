@@ -108,13 +108,14 @@ fix, but things worth knowing when comparing strategies.
 
 * The priority agent's task choice never matters.
 
-  PriorityTaskAgent accepts with PriorityPolicy and chooses with
-  OwnColourFirstPolicy.  But PriorityPolicy only lets an agent take a task
-  of another colour when it has no own-colour work and is not committed to
+  PriorityTaskAgent accepts with PriorityPolicy and generates tasks with
+  WorkOnOwnColourFirstPolicy (called OwnColourFirstPolicy when this was
+  written).  But PriorityPolicy only lets an agent take a responsibility of
+  another colour when it has no own-colour work and is not committed to
   anything, so it never holds both an own-colour and an other-colour
-  unfinished task when it chooses.  In 1,580 choices across the four
+  unfinished responsibility when it chooses what to work on.  In 1,580 choices across the four
   priority worlds (priority, _limit, _lag, _lag_no_limit) and seeds 0-3, it
-  happened 0 times.  Replacing OwnColourFirstPolicy with "first task" leaves
+  happened 0 times.  Replacing it with WorkOnFirstPolicy leaves
   every snapshot unchanged.  "Own colour first" is enforced entirely at
   acceptance.
 

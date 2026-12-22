@@ -16,24 +16,33 @@ tooling installed yet (no Ollama, llama.cpp, LM Studio or MLX).
 
 Keep the responsibility framework symbolic, and have the model make only
 the decisions the hand-coded strategies make.  After step 1 these are
-policies in examples/task_world, each deciding from a TaskView
-(task_view.py): a plain description of what the agent knows (its name,
-own colour, the colours it can do, the iteration, its current task, and
-each task's colour, who it is assigned to and whether it is done).
+policies in examples/task_world, each deciding from an AgentView
+(agent_view.py): a plain description of what the agent knows (its name,
+own colour, the colours it can do, the iteration, the responsibility it is
+working on, and each of its responsibilities' colour, who it is assigned
+to and whether it is done).
+
+Responsibilities and tasks are kept distinct.  A responsibility is
+abstract - being responsible for an item of work (green_task_3) being
+done (ItemResponsibility), or for every item of a colour
+(ColourResponsibility).  A task is an action the agent takes - a step of
+work on an item.  Accepting is about responsibilities; generate_tasks is
+about tasks.
 
   Theory / hook                  Decision                        Policy
   -------------                  --------                        ------
-  want_to_accept(r)              accept an unclaimed task?       AcceptancePolicy
-  (Accepted)                                                       AcceptAny, Priority,
+  want_to_accept(r)              accept an unclaimed             AcceptancePolicy
+  (Accepted)                       responsibility?                 AcceptAny, Priority,
                                                                    LimitAndLag(...)
-  do_not_want_to_accept(r)       give up a task assigned to me?  AcceptancePolicy
-  (NotAccepted)                                                    (always no today)
-  generate_tasks()  (T_1)        which task to work on next?     TaskChoicePolicy
-                                                                   FirstTask, OwnColourFirst
+  do_not_want_to_accept(r)       give up a responsibility        AcceptancePolicy
+  (NotAccepted)                    assigned to me?                 (always no today)
+  generate_tasks()  (T_1)        which tasks to carry out?       TaskGenerationPolicy
+                                                                   WorkOnFirst,
+                                                                   WorkOnOwnColourFirst
 
 Any TaskAgent can be given policies with acceptance_policy= and
-choice_policy=.  An LLM agent is then an LLMAcceptancePolicy and/or an
-LLMTaskChoicePolicy that turn the TaskView into a prompt.  Everything
+task_policy=.  An LLM agent is then an LLMAcceptancePolicy and/or an
+LLMTaskGenerationPolicy that turn the AgentView into a prompt.  Everything
 else (assignment, messaging, DGC, the world, seeds, metrics) stays the
 same.  That gives a clean experiment: same worlds, same seeds, same
 measures (tasks done, helping, shared work), with only the decision-maker
@@ -67,7 +76,7 @@ Practical points:
   "any", "priority", "limit 3" and "lag".
 
   You can measure how faithfully the model follows one by running it in
-  SHADOW MODE.  The hand-coded policy and the LLM see the same TaskView
+  SHADOW MODE.  The hand-coded policy and the LLM see the same AgentView
   each cycle, so you can record how often they agree, and on which kinds
   of situation they disagree.  That separates "the model doesn't follow
   the strategy" from "the strategy plays out differently", which outcome
@@ -130,14 +139,18 @@ Step 1 - DONE (22 December 2026):
     Accepted / NotAccepted sets in the stage 1 comments
     (acceptance_policies.py).
   - generate_tasks is one call per cycle, T_1 = generate_tasks(...), as in
-    the theory.  All agents converted.  Task choice is a TaskChoicePolicy
-    (task_choice_policies.py).
-  - TaskView in task_view.py, shared by both kinds of policy.
+    the theory.  All agents converted.  Task generation is a
+    TaskGenerationPolicy (task_generation_policies.py).
+  - AgentView in agent_view.py, shared by both kinds of policy.
+  - Responsibilities and tasks named distinctly: ColourResponsibility and
+    ItemResponsibility (were Task and SpecificTask); the view and
+    acceptance policies talk about responsibilities, and only
+    generate_tasks about tasks.
   All existing worlds behave exactly as before.
 
 Step 2:
   Install Ollama and pull one small model.  Write an LLM policy that turns
-  the TaskView into a prompt, with structured JSON replies.  Try one
+  the AgentView into a prompt, with structured JSON replies.  Try one
   strict prompt in shadow mode, and one looser prompt, on a few seeds.
 
 Step 3:

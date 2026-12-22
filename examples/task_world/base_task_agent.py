@@ -1,43 +1,41 @@
 from responsibility_agent import ResponsibilityAgent, FakeLogicObject
-from task_world_responsibilities import Task, SpecificTask
-from task_view import TaskInfo, TaskView
+from task_world_responsibilities import ColourResponsibility, ItemResponsibility
+from agent_view import ResponsibilityInfo, AgentView
 from acceptance_policies import AcceptAnyPolicy
-from task_choice_policies import FirstTaskPolicy
+from task_generation_policies import WorkOnFirstPolicy
 
 class TaskAgent(ResponsibilityAgent):
-    # Two policies make this agent's decisions, each from a TaskView:
-    # * its acceptance policy (acceptance_policies.py) decides which tasks it
-    #   accepts and gives up - by default every task it can do;
-    # * its task choice policy (task_choice_policies.py) decides which of its
-    #   tasks it works on next - by default the first one.
-    def __init__(self, env, name, colour, acceptance_policy=None, choice_policy=None):
+    # Two policies make this agent's decisions, each from an AgentView:
+    # * its acceptance policy (acceptance_policies.py) decides which
+    #   responsibilities it accepts and gives up - by default every one it
+    #   can take on;
+    # * its task generation policy (task_generation_policies.py) decides
+    #   which tasks it carries out each cycle - by default steps of work on
+    #   its first responsibility, until that is done.
+    def __init__(self, env, name, colour, acceptance_policy=None, task_policy=None):
         super().__init__(name, env)
         self.acceptance_policy = acceptance_policy if acceptance_policy is not None else AcceptAnyPolicy()
-        self.choice_policy = choice_policy if choice_policy is not None else FirstTaskPolicy()
+        self.task_policy = task_policy if task_policy is not None else WorkOnFirstPolicy()
         # self.colours lists every colour the agent can do (see add_colour);
         # own_colour is the one it was created with.
         self.colours = [colour]
         self.own_colour = colour
-        self.addResponsibility(Task(colour))
+        self.addResponsibility(ColourResponsibility(colour))
         self.dgc[colour + "_tasks"] = [name]
-        self.current_colour_tasks = []
+        # The responsibility the agent is working on, kept between cycles.
+        self.working_on = None
         
-    # T_1 = generate_tasks(B, R, A, C, H, T): work on one task.  The agent
-    # finishes what it starts; when it has no unfinished task, its task choice
-    # policy picks the next one.  current_colour_tasks records the task being
-    # worked on between cycles.
+    # T_1 = generate_tasks(B, R, A, C, H, T), decided by the task generation
+    # policy.  Each task is a step of work on a responsibility and has the
+    # same name, so the task tells us which responsibility we are working on.
     def generate_tasks(self):
-        view = self.task_view()
-        if view.current_task is None:
-            chosen = self.choice_policy.choose_task(view)
-            self.current_colour_tasks = [chosen] if chosen else []
-        if not self.current_colour_tasks:
-            return []
-        current = self.current_colour_tasks[0]
-        # Only work on it while it is one of our responsibilities.
-        if any(r.name == current for r in self.responsibilities_to_act_on()):
-            return [FakeLogicObject(current)]
-        return []
+        view = self.agent_view()
+        tasks = self.task_policy.generate_tasks(view)
+        if tasks:
+            self.working_on = tasks[0]
+        elif view.working_on is None:
+            self.working_on = None
+        return [FakeLogicObject(t) for t in tasks]
 
     def getHighLevelResponsibilities(self):
         new_r = super().getHighLevelResponsibilities()
@@ -47,35 +45,37 @@ class TaskAgent(ResponsibilityAgent):
             
     # The want_to_accept and do_not_want_to_accept hooks (see stage 1 of
     # ResponsibilityAgent.process_stage) are decided by the acceptance policy
-    # for individual tasks.  Other responsibilities (e.g. colour_tasks) are
-    # always accepted and never given up.
+    # for the agent's ItemResponsibilities.  Other responsibilities (its
+    # ColourResponsibility, e.g. green_tasks) are always accepted and never
+    # given up.
     def want_to_accept(self, r_name):
-        view = self.task_view()
-        task = view.find(r_name)
-        if task is None:
+        view = self.agent_view()
+        responsibility = view.find(r_name)
+        if responsibility is None:
             return True
-        return self.acceptance_policy.want_to_accept(view, task)
+        return self.acceptance_policy.want_to_accept(view, responsibility)
 
     def do_not_want_to_accept(self, r_name):
-        view = self.task_view()
-        task = view.find(r_name)
-        if task is None:
+        view = self.agent_view()
+        responsibility = view.find(r_name)
+        if responsibility is None:
             return False
-        return self.acceptance_policy.do_not_want_to_accept(view, task)
+        return self.acceptance_policy.do_not_want_to_accept(view, responsibility)
 
-    # A plain description of what this agent knows, for its policy.
-    def task_view(self):
-        current = self.current_colour_tasks[0] if self.current_colour_tasks else None
-        if current is not None and self.is_done(current):
-            current = None
-        return TaskView(
+    # A plain description of what this agent knows, for its policies.
+    def agent_view(self):
+        working_on = self.working_on
+        if working_on is not None and self.is_done(working_on):
+            working_on = None
+        return AgentView(
             agent=self.name,
             own_colour=self.own_colour,
             colours=tuple(self.colours),
             iteration=self.world.iterations,
-            current_task=current,
-            tasks=[TaskInfo(r.name, r.getColour(), tuple(r.assigned), self.is_done(r.name))
-                   for r in self.specific_tasks()],
+            working_on=working_on,
+            responsibilities=[ResponsibilityInfo(r.name, r.getColour(), tuple(r.assigned),
+                                                 self.is_done(r.name))
+                              for r in self.item_responsibilities()],
             log=lambda s: self.print_level(s, 3),
         )
         
@@ -108,18 +108,10 @@ class TaskAgent(ResponsibilityAgent):
     def add_colour(self, colour):
         self.colours.append(colour)
 
-    # All individual tasks this agent knows about.
-    def specific_tasks(self):
-        return [r for r in self.getAllResponsibilities() if isinstance(r, SpecificTask)]
+    # The agent's responsibilities for individual items of work.
+    def item_responsibilities(self):
+        return [r for r in self.getAllResponsibilities() if isinstance(r, ItemResponsibility)]
 
-    def find_specific_task(self, r_name):
-        for r in self.specific_tasks():
-            if r.name == r_name:
-                return r
-        return None
-
-    def is_done(self, task_name):
-        return self.beliefs.believes(FakeLogicObject("done_" + task_name))
-
-        
-
+    # Is the item this responsibility is about done?
+    def is_done(self, item_name):
+        return self.beliefs.believes(FakeLogicObject("done_" + item_name))
