@@ -40,3 +40,35 @@ fix, but things worth knowing when comparing strategies.
 
   Tasks completed (base / any / priority):  seed 0: 43 / 46 / 50,
   seed 1: 45 / 49 / 52,  seed 2: 48 / 47 / 51,  seed 3: 44 / 48 / 51.
+
+* Without a lag, all helping comes from a race.
+
+  In task_world_any and task_world_priority, owners accept every task of
+  their own colour as soon as it appears, even when busy.  So the only way
+  another agent gets such a task is by accepting it in the same stage as the
+  owner, before hearing that the owner has claimed it.  Adding only a
+  one-cycle lag on accepting other colours removes all helping: both worlds
+  then complete exactly as many tasks as task_world_base (43 with seed 0).
+
+* task_world_any_lag and task_world_priority_lag.
+
+  Agents hold at most three unfinished tasks of their own colour and leave
+  further ones unclaimed, and accept other colours only after a one-cycle
+  lag (lagged_task_agents.py).
+
+  Tasks completed, seeds 0 / 1 / 2 / 3:
+     base           43 / 45 / 48 / 44
+     any            46 / 49 / 47 / 48
+     priority       50 / 52 / 51 / 51
+     any_lag        48 / 54 / 48 / 51
+     priority_lag   49 / 54 / 51 / 52
+
+  Shared work (more than one agent on the same task in the same iteration)
+  drops from 82-99 of ~120 cases in any to 18-22 of ~240 in any_lag, and
+  from 12-31 of ~240 in priority to 0 (6 with seed 3) of ~260 in
+  priority_lag.
+
+  The shared work left in any_lag is all between helpers, never owner and
+  helper: two idle helpers that saw a task at the same time both wait out
+  the lag and then accept it in the same stage.  The lag stops helpers
+  racing the owner, but not each other.

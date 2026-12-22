@@ -4,7 +4,10 @@ from task_world_responsibilities import Task, SpecificTask
 class TaskAgent(ResponsibilityAgent):
     def __init__(self, env, name, colour):
         super().__init__(name, env)
+        # self.colours lists every colour the agent can do (see add_colour);
+        # own_colour is the one it was created with.
         self.colours = [colour]
+        self.own_colour = colour
         self.addResponsibility(Task(colour))
         self.dgc[colour + "_tasks"] = [name]
         self.current_colour_tasks = []
@@ -62,6 +65,19 @@ class TaskAgent(ResponsibilityAgent):
         
     def add_colour(self, colour):
         self.colours.append(colour)
+
+    # All individual tasks this agent knows about.
+    def specific_tasks(self):
+        return [r for r in self.getAllResponsibilities() if isinstance(r, SpecificTask)]
+
+    def find_specific_task(self, r_name):
+        for r in self.specific_tasks():
+            if r.name == r_name:
+                return r
+        return None
+
+    def is_done(self, task_name):
+        return self.beliefs.believes(FakeLogicObject("done_" + task_name))
 
         
 

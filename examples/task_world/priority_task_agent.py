@@ -16,9 +16,6 @@ from base_task_agent import TaskAgent
 class PriorityTaskAgent(TaskAgent):
     def __init__(self, env, name, colour):
         super().__init__(env, name, colour)
-        # self.colours lists every colour the agent can do; this is the one
-        # it prefers.
-        self.own_colour = colour
 
     def generate_tasks(self, r):
         tasks = []
@@ -76,15 +73,3 @@ class PriorityTaskAgent(TaskAgent):
             if self.name in r.assigned and not self.is_done(r.name):
                 return True
         return False
-
-    def specific_tasks(self):
-        return [r for r in self.getAllResponsibilities() if isinstance(r, SpecificTask)]
-
-    def find_specific_task(self, r_name):
-        for r in self.specific_tasks():
-            if r.name == r_name:
-                return r
-        return None
-
-    def is_done(self, task_name):
-        return self.beliefs.believes(FakeLogicObject("done_" + task_name))
