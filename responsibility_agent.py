@@ -126,38 +126,47 @@ class ResponsibilityAgent:
                             rsub.assigned.append(a)
         elif (stage == 2):
             #print(self.getAllResponsibilities())
+            # Generate tasks for every responsibility assigned to this agent,
+            # and for every sub-responsibility of those (even if this agent is
+            # not assigned the sub-responsibility itself - e.g. so that it can
+            # delegate it).  Each responsibility is considered only once:
+            # getAllResponsibilities already includes sub-responsibilities, so
+            # without this check they were processed twice.
+            to_consider = []
             for r in self.getAllResponsibilities():
                 if self.name in r.assigned:
-                    self.tasks = self.tasks + self.generate_tasks(r)
-                    for r in r.getSubResponsibilities():
-                        self.tasks = self.tasks + self.generate_tasks(r)
+                    for candidate in [r] + r.getSubResponsibilities():
+                        if not any(candidate is c for c in to_consider):
+                            to_consider.append(candidate)
+            for r in to_consider:
+                self.tasks = self.tasks + self.generate_tasks(r)
+
+            # Check delegations are ones this agent is entitled to make, and
+            # drop any that are not so they are never broadcast.
             invalid_tasks = []
             for t in self.tasks:
-                if t.name == "broadcast":
-                    if t.message.name == "delegate":
-                        delegator = t.message.boss
-                        delegee = t.message.minion
-                        responsibility = t.message.responsibility
-                        if (not t.message.boss == self.name):
-                            invalid_tasks.append(t)
-                            continue
-                        elif (not r in self.getAllResponsibilities()):
-                            invalid_tasks.append(t)
-                            continue
-                        elif (not delegee in self.agents):
-                            invalid_tasks.append(t)
-                            continue
-                        elif (not delegee in self.hierarchy[self.name]):
-                            invalid_tasks.append(t)
-                            continue
-                        elif (not delegee in self.dgc[responsibility]):
-                            invalid_tasks.append(t)
-                            continue
-                        else:
-                            for r in self.getAllResponsibilities():
-                                if r.name == responsibility:
-                                    r.assigned.append(delegee)
-                        
+                if t.name == "broadcast" and t.message.name == "delegate":
+                    delegee = t.message.minion
+                    responsibility = t.message.responsibility
+                    delegated = [r for r in self.getAllResponsibilities()
+                                 if r.name == responsibility]
+                    if (t.message.boss != self.name
+                            or not delegated
+                            or delegee not in self.agents
+                            or delegee not in self.hierarchy.get(self.name, [])
+                            or delegee not in self.dgc.get(responsibility, [])):
+                        self.print_level(f'{self.name} cannot make delegation {t.message.toString()}', 3)
+                        invalid_tasks.append(t)
+                    else:
+                        for r in delegated:
+                            if delegee not in r.assigned:
+                                r.assigned.append(delegee)
+            # Compare by identity: FakeLogicObject's __eq__ treats all
+            # broadcasts as equal, so "t not in invalid_tasks" would drop
+            # valid delegations too.
+            self.tasks = [t for t in self.tasks
+                          if not any(t is bad for bad in invalid_tasks)]
+
             self.tasks.append(Broadcast(State(self.name, copy.deepcopy(self.responsibilities), copy.deepcopy(self.dgc))))
         elif (stage == 3):
             for task in self.tasks:
