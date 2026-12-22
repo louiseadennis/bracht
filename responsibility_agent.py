@@ -447,16 +447,16 @@ class BeliefBase:
         self.delegation = {}
         
     def believes(self, belief):
-        for b in self.beliefs:
-            if b.name == "accept":
-                if b.name in self.accepted.get(b.responsibility):
-                    return True
-                return False
-            if b.name == "not_accept":
-                if b.name in self.not_accepted.get(b.responsibility):
-                    return True
-                return False
+        # add() stores accept, not_accept and delegate messages in their own
+        # tables rather than in self.beliefs, so look them up there.
+        if isinstance(belief, Accept):
+            return belief.agent in self.accepted.get(belief.responsibility, [])
+        if isinstance(belief, Not_Accept):
+            return belief.agent in self.not_accepted.get(belief.responsibility, [])
+        if isinstance(belief, Delegate):
+            return [belief.boss, belief.minion] in self.delegation.get(belief.responsibility, [])
 
+        for b in self.beliefs:
             if b.name == belief.name:
                 return True
         return False

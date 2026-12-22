@@ -1,0 +1,24 @@
+TODO
+
+* Investigate: BeliefBase.believes is never called with Accept, Not_Accept or
+  Delegate objects.
+
+  believes() has branches meant to answer "do I believe agent A accepted /
+  rejected / was delegated responsibility R?" using the accepted,
+  not_accepted and delegation tables.  These branches were broken (they
+  could never run), and were fixed in December 2026, but nothing in the
+  code or the examples actually asks believes() these questions.  Stage 1
+  of ResponsibilityAgent.process_stage uses the helpers
+  BeliefBase.accept(r), not_accept(r) and delegated_to(r, hierarchy)
+  instead.
+
+  This is odd: it suggests either that the original intention was for
+  success/failure conditions or continuations to refer to accept /
+  not_accept / delegate beliefs (e.g. "succeeds once someone has
+  accepted it"), and that use was never written, or that the branches are
+  leftovers and could be removed.  Work out which, and either use them or
+  delete them.
+
+* Related: believes() ignores polarity, so believes(Not("x")) is True when
+  "x" is believed.  Not is not used anywhere yet, but this needs fixing
+  before negated conditions are used.
