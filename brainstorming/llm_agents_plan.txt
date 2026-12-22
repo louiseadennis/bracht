@@ -1,0 +1,107 @@
+USING SMALL LOCAL LANGUAGE MODELS WITH THE RESPONSIBILITY FRAMEWORK
+(brainstorming, 22 December 2026)
+
+Goal: see whether language models can work with the responsibility
+framework, using the same abstract green/red/blue task set-up, with small
+models that run locally, and with prompts that make them pursue different
+strategies.
+
+Machine checked at the time: Apple M4, 32 GB memory.  No local model
+tooling installed yet (no Ollama, llama.cpp, LM Studio or MLX).
+
+
+1. WHERE THE MODEL PLUGS IN
+---------------------------
+
+Keep the responsibility framework symbolic, and have the model make only
+the decisions the hand-coded strategies make today.  The framework already
+isolates these as hooks on the agent:
+
+  Hook                           Decision                       Strategies today
+  ----                           --------                       ----------------
+  want_to_accept(r_name)         accept an unclaimed task?      any: always
+                                                                priority: only if no own work
+                                                                limit/lag rules
+  do_not_want_to_accept(r_name)  drop something assigned to me? always no
+  generate_tasks(r) /            which task to work on?         first one found
+    choose_task()                                               own colour first
+
+An LLMTaskAgent overrides those hooks.  Everything else (assignment,
+messaging, DGC, the world, seeds, metrics) stays the same.  That gives a
+clean experiment: same worlds, same seeds, same measures (tasks done,
+helping, shared work), with only the decision-maker swapped.
+
+Practical points:
+
+- Make one call per decision point per cycle, not per hook call.
+  want_to_accept runs once for each unclaimed task.  Instead, ask the model
+  once in stage 1 ("here are the unclaimed tasks, which do you accept?")
+  and once in stage 2 ("which task do you work on?").  The answers are
+  cached for that cycle.
+
+- Use structured output.  The model replies in JSON that must match a
+  fixed schema, which local servers can enforce.  Anything invalid falls
+  back to a safe default and is counted, because how often small models
+  produce invalid output is a result in itself.
+
+
+2. HOW TO JUDGE WHETHER THE MODEL FOLLOWS A STRATEGY
+----------------------------------------------------
+
+The strategy prompts are system prompts in plain language describing
+"any", "priority", "limit 3" and "lag".
+
+You can measure how faithfully the model follows one by running it in
+SHADOW MODE.  The hand-coded agent and the LLM see the same state each
+cycle, so you can record how often they agree, and on which kinds of
+situation they disagree.  That separates "the model doesn't follow the
+strategy" from "the strategy plays out differently", which outcome numbers
+alone can't do.
+
+
+3. RUNNING MODELS LOCALLY
+-------------------------
+
+Suggested: Ollama.
+- Easy to install on a Mac (brew install ollama, or the app from
+  ollama.com).
+- Runs a local HTTP API that can enforce a JSON schema on replies.
+- Takes temperature 0 and a seed, for repeatable runs.
+- Can be called with Python's standard library, so the project needs no
+  new dependencies.
+
+With 32 GB you can comfortably compare several models of about 1-8B
+parameters, and about 14B is still feasible.  Pick the current small
+models from a few different families when we get there.
+
+Number of calls: one world run is 100 iterations x 3 agents x 2
+decisions, about 600 calls.  All 100 seeds would be about 60,000.  Start
+with a few seeds and fewer iterations, and cache replies by prompt so
+re-runs are free.
+
+
+WHERE TO START
+--------------
+
+Step 1 (doesn't need a model at all):
+  Pull the decisions out into a "policy" interface (accept(state),
+  choose(state), where state is a plain description of what the agent
+  knows) and re-express the existing strategies as policies.  The task
+  worlds should give exactly the same numbers as now.  At the same point,
+  add a task_world snapshot test (task_world isn't covered by the
+  regression tests yet) so the refactor is checked.  After that the LLM is
+  just one more policy, and the state description is already the thing
+  you turn into a prompt.
+
+Step 2:
+  Install Ollama and pull one small model, then write the LLM policy with
+  a single strategy prompt and run it in shadow mode on a few seeds.
+
+Step 3:
+  Add the other strategy prompts and more models, and compare.
+
+Also:
+- update_dgc in base_task_agent.py still calls .add() on a list (bug #4).
+  None of the current strategies trigger it, but an LLM agent that behaves
+  differently could, so fix it in step 1.
+- Installing Ollama is the user's own step.
