@@ -21,3 +21,22 @@ fix, but things worth knowing when comparing strategies.
 
   This is a property of this strategy and should be taken into account when
   comparing it with others (e.g. the priority task agent).
+
+* task_world_priority: much less shared work than task_world_any, but some.
+
+  With priority agents (own colour first, other colours only when there is
+  nothing of their own to do), a run with seed 0 had more than one agent on
+  the same task in 31 of 225 cases (iteration x task), against 93 of 117 in
+  task_world_any.  25 of the 31 were the owner plus a helper, and 6 were two
+  helpers.
+
+  Cause: when a new task appears while other agents are idle, the owner
+  accepts it and, in the same stage, the idle agents accept it too, because
+  they have not yet heard that the owner has accepted it.  This is the same
+  timing effect as the mobbing in task_world_any, on a smaller scale.
+
+  A possible variation to compare: helpers only take a task of another
+  colour once it has gone unclaimed for a cycle.
+
+  Tasks completed (base / any / priority):  seed 0: 43 / 46 / 50,
+  seed 1: 45 / 49 / 52,  seed 2: 48 / 47 / 51,  seed 3: 44 / 48 / 51.
