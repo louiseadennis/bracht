@@ -83,28 +83,42 @@ cleaner1 processing...
 returning clean spill
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 returning clean spill
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner1 gets clean_spill by default
+cleaner2 gets clean_spill by default
+cleaner1: checking for sub responsibilities
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
       [not_spill]
    Assignments:
+      clean_spill :: ['cleaner1', 'cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner1 gets clean_spill by default
+cleaner2 gets clean_spill by default
+cleaner1: checking for sub responsibilities
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
       [not_spill]
    Assignments:
+      clean_spill :: ['cleaner1', 'cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -135,6 +149,7 @@ cleaner1
    Beliefs:
       [spill]
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -144,32 +159,43 @@ cleaner2
    Beliefs:
       [spill]
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
       [spill]
    Assignments:
+      clean_spill :: ['cleaner1', 'cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
       [spill]
    Assignments:
+      clean_spill :: ['cleaner1', 'cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -179,17 +205,21 @@ stage 3 - Generate Tasks
 cleaner1 processing... 
 cleaner1
    Tasks:
+      clean
       broadcast(state)
 
 cleaner2 processing... 
 cleaner2
    Tasks:
+      clean
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
+cleaner1 did CLEANED
 
 cleaner2 processing... 
+cleaner2 did CLEANED
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -200,6 +230,7 @@ cleaner1
    Beliefs:
       [spill]
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -209,32 +240,43 @@ cleaner2
    Beliefs:
       [spill]
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
       [spill]
    Assignments:
+      clean_spill :: ['cleaner1', 'cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner1: checking for sub responsibilities
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
       [spill]
    Assignments:
+      clean_spill :: ['cleaner1', 'cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -244,17 +286,21 @@ stage 3 - Generate Tasks
 cleaner1 processing... 
 cleaner1
    Tasks:
+      clean
       broadcast(state)
 
 cleaner2 processing... 
 cleaner2
    Tasks:
+      clean
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
+cleaner1 did CLEANED
 
 cleaner2 processing... 
+cleaner2 did CLEANED
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -265,6 +311,7 @@ cleaner1
    Beliefs:
       [spill, spill_10]
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -274,52 +321,75 @@ cleaner2
    Beliefs:
       [spill, spill_10]
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
+generating notify responsibility
 cleaner1
    Responsibilities in System:
+      notify
 
 cleaner2 processing... 
+generating notify responsibility
 cleaner2
    Responsibilities in System:
+      notify
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning notify
+notify not assigned
+cleaner1 considering notify
+cleaner1: checking for sub responsibilities
 cleaner1
    Beliefs:
       [spill, spill_10]
    Assignments:
+      notify :: ['cleaner1']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
+      broadcast(accept(cleaner1, notify))
 
 cleaner2 processing... 
+cleaner2 considering assigning notify
+notify not assigned
+cleaner2 considering notify
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
       [spill, spill_10]
    Assignments:
+      notify :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
+      broadcast(accept(cleaner2, notify))
 stage 3 - Generate Tasks
 
 cleaner1 processing... 
 cleaner1
    Tasks:
+      broadcast(accept(cleaner1, notify))
+      notify
       broadcast(state)
 
 cleaner2 processing... 
 cleaner2
    Tasks:
+      broadcast(accept(cleaner2, notify))
+      notify
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
+cleaner1 did NOTIFIED
 
 cleaner2 processing... 
+cleaner2 did NOTIFIED
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -328,8 +398,9 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [spill, spill_10]
+      [spill, spill_10, notified]
    Responsibilities in System:
+      notify
 
 cleaner2 processing... 
    DGC:
@@ -337,8 +408,9 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [spill, spill_10]
+      [spill, spill_10, notified]
    Responsibilities in System:
+      notify
 Completed 5 iterations.
 
 [exit code 0]

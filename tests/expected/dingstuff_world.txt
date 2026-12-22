@@ -45,14 +45,18 @@ stage 1 - What are the Agents and Responsibilities?
 dingstuff agent processing... 
 dingstuff agent
    Responsibilities in System:
+      dingstuff
 stage 2 - Assign Responsibilities
 
 dingstuff agent processing... 
+dingstuff agent considering assigning dingstuff
+dingstuff agent: checking for sub responsibilities
 dingstuff agent
    Beliefs:
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Assignments:
+      dingstuff :: ['dingstuff agent']
    DGC:
       dingstuff :: ['dingstuff agent']
    Tasks:
@@ -73,19 +77,24 @@ dingstuff agent
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Responsibilities in System:
+      dingstuff
 stage 1 - What are the Agents and Responsibilities?
 
 dingstuff agent processing... 
 dingstuff agent
    Responsibilities in System:
+      dingstuff
 stage 2 - Assign Responsibilities
 
 dingstuff agent processing... 
+dingstuff agent considering assigning dingstuff
+dingstuff agent: checking for sub responsibilities
 dingstuff agent
    Beliefs:
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Assignments:
+      dingstuff :: ['dingstuff agent']
    DGC:
       dingstuff :: ['dingstuff agent']
    Tasks:
@@ -106,19 +115,24 @@ dingstuff agent
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Responsibilities in System:
+      dingstuff
 stage 1 - What are the Agents and Responsibilities?
 
 dingstuff agent processing... 
 dingstuff agent
    Responsibilities in System:
+      dingstuff
 stage 2 - Assign Responsibilities
 
 dingstuff agent processing... 
+dingstuff agent considering assigning dingstuff
+dingstuff agent: checking for sub responsibilities
 dingstuff agent
    Beliefs:
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Assignments:
+      dingstuff :: ['dingstuff agent']
    DGC:
       dingstuff :: ['dingstuff agent']
    Tasks:
@@ -139,19 +153,24 @@ dingstuff agent
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Responsibilities in System:
+      dingstuff
 stage 1 - What are the Agents and Responsibilities?
 
 dingstuff agent processing... 
 dingstuff agent
    Responsibilities in System:
+      dingstuff
 stage 2 - Assign Responsibilities
 
 dingstuff agent processing... 
+dingstuff agent considering assigning dingstuff
+dingstuff agent: checking for sub responsibilities
 dingstuff agent
    Beliefs:
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Assignments:
+      dingstuff :: ['dingstuff agent']
    DGC:
       dingstuff :: ['dingstuff agent']
    Tasks:
@@ -172,6 +191,7 @@ dingstuff agent
       [stuff]
       dingstuff accepted by:['dingstuff agent']
    Responsibilities in System:
+      dingstuff
 Completed 5 iterations.
 
 [exit code 0]

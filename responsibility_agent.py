@@ -24,26 +24,33 @@ class ResponsibilityAgent:
         # After Step 1 the responsibility model <B, R, A, C, H, T> becomes <B, R  \cup NR/OR, A, C, H, T>
         # Note: There may be responsibilities that never succeed or fail because they always hold - e.g., health and safety.
 
-            new_r = []
-            for r in self.getHighLevelResponsibilities():
-                if (not r.succeed_or_fail(self.beliefs)):
-                    new_r.append(r)
-                    
-                # At this point new_r is R/OR
-                 
-                # Note this is a change from the theory in the word doc to avoid proliferation of responsibilities - this because health and safety has no clear success condition
-                # BUT I don't want just continuations for those who have succeeded or failed
-                # if r.succeed_or_fail(self.beliefs):
+            old_r = self.getHighLevelResponsibilities()
+            new_r = [r for r in old_r if not r.succeed_or_fail(self.beliefs)]
+            # At this point new_r is R/OR
+
+            # Names already in use by responsibilities that are still live
+            # (including their sub-responsibilities).  A continuation is only
+            # added if it is not already one of these.  Responsibilities that
+            # have just succeeded or failed (OR) are deliberately not included:
+            # a continuation that replaces one of them with a fresh copy (e.g.
+            # clean_spill succeeding and generating a new clean_spill) must be
+            # kept, otherwise the responsibility silently disappears.
+            live_names = set()
+            for r in new_r:
+                live_names.add(r.name)
+                for sr in r.getSubResponsibilities():
+                    live_names.add(sr.name)
+
+            # Note this is a change from the theory in the word doc to avoid proliferation of responsibilities - this because health and safety has no clear success condition
+            # BUT I don't want just continuations for those who have succeeded or failed
+            # if r.succeed_or_fail(self.beliefs):
+            for r in old_r:
                 for res in r.get_continuations(self.beliefs):
-                    genuinely_new = True
-                    for old_r in self.getAllResponsibilities():
-                        if old_r.name == res.name:
-                            genuinely_new = False
-                            break
-                    if genuinely_new:
+                    if res.name not in live_names:
                         new_r.append(res)
-                    
-                # new_r should now be NR
+                        live_names.add(res.name)
+
+            # new_r should now be R/OR \cup NR
             self.responsibilities = new_r
             self.agents = self.world.agent_names()
         elif (stage == 1):

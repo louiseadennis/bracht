@@ -83,32 +83,45 @@ cleaner1 processing...
 returning clean spill
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 returning clean spill
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+clean_spill not assigned
+cleaner1 considering clean_spill
+cleaner1 won't accept clean_spill
 cleaner1
    Beliefs:
       [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
    Assignments:
+      clean_spill :: []
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+clean_spill not assigned
+cleaner2 considering clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
       [not_spill, near_stairs_cleaner_1, at_hall_cleaner_2]
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
+      broadcast(accept(cleaner2, clean_spill))
 stage 3 - Generate Tasks
 
 cleaner1 processing... 
@@ -119,6 +132,7 @@ cleaner1
 cleaner2 processing... 
 cleaner2
    Tasks:
+      broadcast(accept(cleaner2, clean_spill))
       broadcast(state)
 stage 4 - Do Tasks
 
@@ -134,7 +148,9 @@ cleaner1 processing...
 cleaner1
    Beliefs:
       [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -143,33 +159,45 @@ cleaner2 processing...
 cleaner2
    Beliefs:
       [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
       [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
       [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -184,12 +212,14 @@ cleaner1
 cleaner2 processing... 
 cleaner2
    Tasks:
+      move_stairs
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
 
 cleaner2 processing... 
+cleaner2 moved towards stairs
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -198,8 +228,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, middle_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -207,34 +239,46 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, middle_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, middle_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, middle_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -249,12 +293,14 @@ cleaner1
 cleaner2 processing... 
 cleaner2
    Tasks:
+      move_stairs
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
 
 cleaner2 processing... 
+cleaner2 moved towards stairs
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -263,8 +309,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -272,34 +320,46 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -314,12 +374,14 @@ cleaner1
 cleaner2 processing... 
 cleaner2
    Tasks:
+      move_stairs
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
 
 cleaner2 processing... 
+cleaner2 moved towards stairs
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -328,8 +390,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -337,34 +401,46 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, near_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -379,12 +455,14 @@ cleaner1
 cleaner2 processing... 
 cleaner2
    Tasks:
+      move_stairs
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
 
 cleaner2 processing... 
+cleaner2 moved towards stairs
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -393,8 +471,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -402,34 +482,46 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, spill_stairs, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -444,12 +536,14 @@ cleaner1
 cleaner2 processing... 
 cleaner2
    Tasks:
+      clean
       broadcast(state)
 stage 4 - Do Tasks
 
 cleaner1 processing... 
 
 cleaner2 processing... 
+cleaner2 did CLEANED
 stage 5 - Get Input
 
 cleaner1 processing... 
@@ -458,8 +552,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -467,34 +563,46 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -523,8 +631,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -532,34 +642,48 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
+returning clean spill
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
+returning clean spill
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -588,8 +712,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -597,34 +723,48 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 stage 1 - What are the Agents and Responsibilities?
 
 cleaner1 processing... 
+returning clean spill
 cleaner1
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
+returning clean spill
 cleaner2
    Responsibilities in System:
+      clean_spill
 stage 2 - Assign Responsibilities
 
 cleaner1 processing... 
+cleaner1 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
    Tasks:
 
 cleaner2 processing... 
+cleaner2 considering assigning clean_spill
+cleaner2: checking for sub responsibilities
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Assignments:
+      clean_spill :: ['cleaner2']
    DGC:
       clean_spill :: ['cleaner1', 'cleaner2', 'cleaner_spare']
       notify :: ['cleaner1', 'cleaner2']
@@ -653,8 +793,10 @@ cleaner1 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner1
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 
 cleaner2 processing... 
    DGC:
@@ -662,8 +804,10 @@ cleaner2 processing...
       notify :: ['cleaner1', 'cleaner2']
 cleaner2
    Beliefs:
-      [near_stairs_cleaner_1, at_hall_cleaner_2, spill_stairs, spill_10]
+      [near_stairs_cleaner_1, at_stairs_cleaner_2, not_spill]
+      clean_spill accepted by:['cleaner2']
    Responsibilities in System:
+      clean_spill
 Completed 10 iterations.
 
 [exit code 0]
