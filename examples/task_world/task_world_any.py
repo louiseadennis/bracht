@@ -2,7 +2,8 @@ import sys
 import random
 sys.path.insert(0, '../..')
 
-#base line experiments.  Agents only do their own task.
+#Agents can do tasks of any colour, with no prioritisation: an idle agent
+#takes the first task it finds and works on it until it is done.
 
 from task_world_generic import *
 from responsibility_agent import FakeLogicObject

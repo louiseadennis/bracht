@@ -1,0 +1,23 @@
+REMARKS
+
+Observations about how the example worlds behave.  These are not bugs to
+fix, but things worth knowing when comparing strategies.
+
+* task_world_any: agents "mob" the same task.
+
+  When agents can do tasks of any colour and have no prioritisation, they
+  mostly all work on the same task at once instead of sharing the work out.
+  In a run with seed 0, more than one agent was working on the same task in
+  93 of 117 cases (iteration x task), usually all three, e.g.
+
+     iter 6   green, red, blue all on red_task_1
+     iter 8   green, red, blue all on blue_task_2
+     iter 10  green, red, blue all on red_task_3
+
+  Likely cause (not yet confirmed): each agent sees a new task as
+  unassigned and accepts it in the same stage, because acceptances are
+  only shared at the end of the cycle (stage 4).  Once all of them have
+  accepted, none of them backs off.
+
+  This is a property of this strategy and should be taken into account when
+  comparing it with others (e.g. the priority task agent).
