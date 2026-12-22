@@ -86,7 +86,7 @@ class TaskAgent(ResponsibilityAgent):
                     if self.name in self.dgc[p.name]:
                         self.print_level("do nothing", 4)
                     else:
-                        self.dgc[p.name].add(self.name)
+                        self.dgc[p.name].append(self.name)
                 else:
                     self.dgc[p.name] = [self.name]
                     

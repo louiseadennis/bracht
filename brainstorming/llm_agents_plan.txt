@@ -145,8 +145,10 @@ Step 3:
   models, and compare.
 
 Also:
-- update_dgc in base_task_agent.py still calls .add() on a list (bug #4).
-  It wasn't fixed in step 1.  None of the current strategies trigger it,
-  but an LLM agent that behaves differently could, so fix it before
-  step 2.
+- Bug #4 (update_dgc in base_task_agent.py called .add() on a list) is
+  fixed.  It was never triggered, and an LLM agent wouldn't have triggered
+  it just by deciding differently (accepting doesn't change DGC), but it
+  would have broken the first experiment that varies DGC - e.g. an agent
+  removing itself from a task's DGC, gaining a colour mid-run, or agents
+  seeing tasks at different times.
 - Installing Ollama is the user's own step.
