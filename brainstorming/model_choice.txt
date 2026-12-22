@@ -1,0 +1,71 @@
+CHOOSING A LOCAL MODEL
+(brainstorming, 22 December 2026)
+
+Status: Ollama is installed (Homebrew, /opt/homebrew/bin/ollama) and
+qwen3.5:4b is pulled (4.0 GB), on the Apple M4 / 32 GB machine.  It has
+not yet been used from the framework - that is step 2 of
+llm_agents_plan.txt.
+
+
+WHY NOT QWEN4
+-------------
+
+The Ollama library lists qwen4, but only in one open size so far,
+35B-A3B: a mixture-of-experts model with about 35 billion parameters in
+total, of which only about 3 billion are active for each token generated
+("A3B" means 3B active; reports differ slightly, 3B vs 3.8B).  Every
+qwen4 tag in Ollama is that one model: latest and the 4-bit versions are
+about 36-37 GB, the full-precision ones about 114 GB.
+
+The 3B active parameters make it fast, but all 35B still have to be in
+memory.  The smallest download (36-37 GB) is more than the M4's 32 GB,
+and macOS by default lets the GPU use only about two-thirds to
+three-quarters of that, so it would fail to load or slow to a crawl.
+
+If a dense Qwen4-27B is ever released it would be about 16-17 GB at 4-bit
+and would fit, but as of December 2026 it has only been spotted in code
+changes, not released.
+
+
+WHAT TO USE INSTEAD
+-------------------
+
+qwen3.5 - the newest Qwen family with small sizes in the Ollama library
+(0.8b, 2b, 4b, 9b and larger), with the same capability tags as qwen4
+(tools, thinking, vision).
+
+- qwen3.5:4b   first model: quick to download, fast enough for hundreds
+               of decisions per run.  INSTALLED.
+- qwen3.5:9b   a larger comparison point that still fits comfortably.
+- qwen3.5:0.8b / 2b   to see how small a model can go and still follow a
+               strategy.
+
+Commands:
+  ollama pull qwen3.5:9b
+  ollama run qwen3.5:4b "Reply with the single word: ready"
+  curl -s http://localhost:11434/api/version     (checks the local API)
+
+For comparison across model families later, also consider small models
+from other families (check the Ollama library for what is current).
+
+
+THINKING MODE
+-------------
+
+These models have a "thinking" mode that writes out reasoning before
+answering.  For hundreds of small decisions it makes runs slower, but it
+also gives the model's stated reasons, which would be useful for the
+looser-prompt experiments (llm_agents_plan.txt, section 2b).  Try both
+with and without when writing the LLM policy.
+
+
+SOURCES (checked 22 December 2026)
+-------
+- Ollama library search: https://ollama.com/search?q=qwen
+- Ollama qwen4 tags: https://ollama.com/library/qwen4/tags
+- https://aiweekly.co/node/26099
+- https://letsdatascience.com/news/alibaba-qwen-releases-open-weight-qwen4-35b-a3b-under-apache-dfa38350
+- https://braindetox.kr/en/posts/qwen4_on_device_release_2026.html
+- https://pasqualepillitteri.it/en/news/42351/qwen4-models-compared-max-35b-27b-air-and-which
+- https://thenewstack.io/alibaba-qwen4-open-weights/
+- https://thenextweb.com/news/qwen38-flash-next-qwen4-architecture-open-licence-ai-act
